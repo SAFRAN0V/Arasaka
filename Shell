@@ -3807,3 +3807,6 @@ function UI:Start()
     local tabPets = CriarAba("Pets", "PETS")
     local tabNatal = CriarAba("Natal", "NATAL")
     local tabDoar = CriarAba("Doar", "DOAR")
+
+end
+ArasakaBoot()
