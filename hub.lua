@@ -4984,6 +4984,7 @@ end)()
 end
 
 -- Start UI to create tabs before tab files run
+Core:RegisterModule("UI", UI)
 Core:SetRunning(true)
 local uiOk, uiErr = Core:StartModule("UI")
 if not uiOk then warn("[ARASAKA][MODULE:UI] Falha:", uiErr) end
