@@ -3799,7 +3799,7 @@ function UI:Start()
         end)
         return tabContent
     end
-    local tabInicio = CriarAba("Início", "INICIO")
+    local tabInicio = CriarAba("Inicio", "INICIO")
     local tabFarmForca = CriarAba("Farm Força", "FARM FORCA")
     local tabFarmRebirth = CriarAba("Farm Rebirth", "FARM REBIRTH")
     local tabFarmBoss = CriarAba("Farm Boss", "FARM BOSS")
@@ -4263,7 +4263,7 @@ end
     end)()
     local tabVisual = CriarAba("Visual", "VISUAL")
     UI:BuildArasakaStyles(tabVisual)
-    local tabOutros = CriarAba("Configurações", "CONFIGURAÇÕES")
+    local tabOutros = CriarAba("Configuracoes", "CONFIGURACOES")
     local ArasakaOptionSizing = {
         Root = contentArea,
         Mode = UserInputService.TouchEnabled and 2 or 1,
