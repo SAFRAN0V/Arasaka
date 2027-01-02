@@ -359,4 +359,4 @@ local function MountDonationTab(parent, Core, Players, player, ReplicatedStorage
     return {root = root, cleanup = cleanup}
 end
 
-        MountDonationTab(tabDoar, Core, Players, player, ReplicatedStorage, playClickSound)
+        MountDonationTab(UI.Tabs["Doar"].container, Core, Players, player, ReplicatedStorage, playClickSound)
