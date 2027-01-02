@@ -34,7 +34,7 @@ local files = {
     "calculadora.lua",
     "chat.lua",
     "farms.lua",
-    "natal.lua",
+    "eventos.lua",
     "encantamentos.lua",
     "teleportes.lua",
     "pets.lua",
