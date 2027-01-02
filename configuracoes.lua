@@ -20,7 +20,7 @@
     outrosLayout.SortOrder = Enum.SortOrder.LayoutOrder
     local padding = Instance.new("UIPadding", outrosScroll)
     padding.PaddingBottom = UDim.new(0, 20)
-    outrosScroll.Parent = tabOutros
+    outrosScroll.Parent = UI.Tabs["Configura??es"].container
     local function CriarBotaoOutros(texto, order)
         local btn = Instance.new("TextButton", outrosScroll)
         btn.LayoutOrder = order
@@ -1163,7 +1163,7 @@ end)()
         self.Initialized = true
         local card = Instance.new("Frame")
         card.Name = "ArasakaDashboard"
-        card.Parent = tabInicio
+        card.Parent = UI.Tabs["In?cio"].container
         card.BackgroundColor3 = Color3.fromRGB(7, 7, 7)
         card.BorderSizePixel = 0
         card.Position = UDim2.new(0, 14, 0, 310)
@@ -1457,3 +1457,14 @@ end)()
     end
     Core:RegisterModule("System", System)
     local systemOk, systemErr = Core:StartModule("System")
+    if not systemOk then warn("[ARASAKA][MODULE:System] Falha:", systemErr) end
+
+    -- Final bootstrap: start UI and notify
+    Core:SetRunning(true)
+    local uiOk, uiErr = Core:StartModule("UI")
+    if not uiOk then
+        warn("[ARASAKA][MODULE:UI] Falha:", uiErr)
+        return
+    end
+    Core:Notify("ARASAKA", "Sistema carregado e pronto para uso.")
+    print("Velocidade é poder. Poder é Arasaka.")
