@@ -4987,3 +4987,5 @@ end
 Core:SetRunning(true)
 local uiOk, uiErr = Core:StartModule("UI")
 if not uiOk then warn("[ARASAKA][MODULE:UI] Falha:", uiErr) end
+end
+ArasakaBoot()
