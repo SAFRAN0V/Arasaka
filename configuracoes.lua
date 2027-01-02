@@ -1459,12 +1459,5 @@ end)()
     local systemOk, systemErr = Core:StartModule("System")
     if not systemOk then warn("[ARASAKA][MODULE:System] Falha:", systemErr) end
 
-    -- Final bootstrap: start UI and notify
-    Core:SetRunning(true)
-    local uiOk, uiErr = Core:StartModule("UI")
-    if not uiOk then
-        warn("[ARASAKA][MODULE:UI] Falha:", uiErr)
-        return
-    end
     Core:Notify("ARASAKA", "Sistema carregado e pronto para uso.")
     print("Velocidade é poder. Poder é Arasaka.")
