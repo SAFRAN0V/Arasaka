@@ -1,9 +1,9 @@
 -- extras.lua ? Aba "Visual/Configura??es" do Arasaka Gratis
-    local tabVisual = CriarAba("Visual", "VISUAL")
-    UI:BuildArasakaStyles(tabVisual)
-    local tabOutros = CriarAba("Configurações", "CONFIGURAÇÕES")
+    local UI.Tabs["Visual"].container = CriarAba("Visual", "VISUAL")
+    UI:BuildArasakaStyles(UI.Tabs["Visual"].container)
+    local UI.Tabs["Configura??es"].container = CriarAba("Configurações", "CONFIGURAÇÕES")
     local ArasakaOptionSizing = {
-        Root = contentArea,
+        Root = UI.Content,
         Mode = UserInputService.TouchEnabled and 2 or 1,
         Originals = setmetatable({}, {__mode = "k"}),
         Connected = false,
