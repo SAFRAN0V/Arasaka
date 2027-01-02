@@ -3709,7 +3709,7 @@ function UI:Start()
         ["Avisos"] = "📢", ["Teste Boss"] = "🧪",
         ["Medal"] = "🏅",
     }
-    tabIcons["Natal"] = "🎄"
+    tabIcons["Eventos"] = "✨"
     local abas = {}
     local orderedTabNames={}
     local function CriarAba(nome, textoExibido)
@@ -3806,7 +3806,7 @@ function UI:Start()
     local tabEnchant = CriarAba("Encantamentos", "ENCANTAMENTOS")
     local tabTeleports = CriarAba("Teleportes", "TELEPORTES")
     local tabPets = CriarAba("Pets", "PETS")
-    local tabNatal = CriarAba("Natal", "NATAL")
+    local tabEventos = CriarAba("Eventos", "EVENTOS")
     local tabDoar = CriarAba("Doar", "DOAR")
     ;(function()
 -- Integrated in the Premium window. No gifts are sent during initialization.
