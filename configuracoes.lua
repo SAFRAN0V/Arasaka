@@ -20,7 +20,7 @@
     outrosLayout.SortOrder = Enum.SortOrder.LayoutOrder
     local padding = Instance.new("UIPadding", outrosScroll)
     padding.PaddingBottom = UDim.new(0, 20)
-    outrosScroll.Parent = UI.Tabs["Configura??es"].container
+    outrosScroll.Parent = UI.Tabs["Configuracoes"].container
     local function CriarBotaoOutros(texto, order)
         local btn = Instance.new("TextButton", outrosScroll)
         btn.LayoutOrder = order
@@ -1163,7 +1163,7 @@ end)()
         self.Initialized = true
         local card = Instance.new("Frame")
         card.Name = "ArasakaDashboard"
-        card.Parent = UI.Tabs["In?cio"].container
+        card.Parent = UI.Tabs["Inicio"].container
         card.BackgroundColor3 = Color3.fromRGB(7, 7, 7)
         card.BorderSizePixel = 0
         card.Position = UDim2.new(0, 14, 0, 310)
