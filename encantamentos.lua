@@ -1,7 +1,7 @@
 -- encantamentos.lua ? Aba "Encantamentos" do Arasaka Gratis
     function Enchantments:Init()
         Utils.PerfBegin("ENCANTAMENTOS_UI")
-        local container = tabEnchant
+        local container = UI.Tabs["Encantamentos"].container
         local questScroll = Instance.new("ScrollingFrame", container)
         questScroll.Name = "EnchantmentsScroll"
         questScroll.Active = true
