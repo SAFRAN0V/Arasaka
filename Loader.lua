@@ -1,4 +1,4 @@
--- loader.lua — Carregador do Arasaka Gratis
+-- loader.lua — Carregador do Arasaka Gratis (modular)
 local BASE = "https://raw.githubusercontent.com/SAFRAN0V/Arasaka/main/"
 
 local function httpGet(url)
@@ -7,10 +7,41 @@ local function httpGet(url)
     return nil
 end
 
-local src = httpGet(BASE .. "hub.lua")
-if type(src) == "string" and src ~= "" then
-    local fn = loadstring(src)
-    if fn then fn() else warn("Erro de compilação") end
-else
-    warn("Falha ao baixar hub.lua")
+local function runFile(name)
+    local src = httpGet(BASE .. name)
+    if type(src) ~= "string" or src == "" then
+        warn("[ArasakaGratis] Falha ao baixar " .. name)
+        return false
+    end
+    local fn, err = (loadstring or load)(src, "@" .. name)
+    if not fn then
+        warn("[ArasakaGratis] Erro de compilação em " .. name .. ": " .. tostring(err))
+        return false
+    end
+    local ok, runErr = xpcall(fn, debug.traceback)
+    if not ok then
+        warn("[ArasakaGratis] Erro ao executar " .. name .. ": " .. tostring(runErr))
+        return false
+    end
+    return true
+end
+
+local files = {
+    "hub.lua",
+    "inicio.lua",
+    "doar.lua",
+    "extras.lua",
+    "calculadora.lua",
+    "chat.lua",
+    "farms.lua",
+    "natal.lua",
+    "encantamentos.lua",
+    "teleportes.lua",
+    "pets.lua",
+    "visual.lua",
+    "configuracoes.lua",
+}
+
+for _, name in ipairs(files) do
+    if not runFile(name) then break end
 end
