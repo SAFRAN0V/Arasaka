@@ -67,12 +67,12 @@
         updateCard()
         return btn
     end
-    local btnRTX = CriarBotaoVisual(UI.VisualControlsContainer or tabVisual, "MODO RTX 🌟", 10)
-    local btnVibe = CriarBotaoVisual(UI.VisualControlsContainer or tabVisual, "VIBE AMBIENTE + METEORES 🌌", 45)
-    local btnAntiLag = CriarBotaoVisual(UI.VisualControlsContainer or tabVisual, "MODO ANTI-LAG ⚡", 80)
-    local btnTerror = CriarBotaoVisual(UI.VisualControlsContainer or tabVisual, "MODO TERROR 🩸", 115)
-    local btnFotorealista = CriarBotaoVisual(UI.VisualControlsContainer or tabVisual, "MODO FOTORREALISTA ULTRA 📸", 150)
-    local btnBlackScreen = CriarBotaoVisual(UI.VisualControlsContainer or tabVisual, "MODO TELA PRETA 🖤", 185)
+    local btnRTX = CriarBotaoVisual(UI.VisualControlsContainer or UI.Tabs["Visual"].container, "MODO RTX 🌟", 10)
+    local btnVibe = CriarBotaoVisual(UI.VisualControlsContainer or UI.Tabs["Visual"].container, "VIBE AMBIENTE + METEORES 🌌", 45)
+    local btnAntiLag = CriarBotaoVisual(UI.VisualControlsContainer or UI.Tabs["Visual"].container, "MODO ANTI-LAG ⚡", 80)
+    local btnTerror = CriarBotaoVisual(UI.VisualControlsContainer or UI.Tabs["Visual"].container, "MODO TERROR 🩸", 115)
+    local btnFotorealista = CriarBotaoVisual(UI.VisualControlsContainer or UI.Tabs["Visual"].container, "MODO FOTORREALISTA ULTRA 📸", 150)
+    local btnBlackScreen = CriarBotaoVisual(UI.VisualControlsContainer or UI.Tabs["Visual"].container, "MODO TELA PRETA 🖤", 185)
     btnRTX.Activated:Connect(function()
         playClickSound()
         rtxActive = not rtxActive
