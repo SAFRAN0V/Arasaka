@@ -1,4 +1,4 @@
--- farms.lua ? Abas "Farm For?a/Rebirth/Boss/Natal" do Arasaka Gratis
+-- farms.lua ? Farm For?a + Rebirth + Boss do Arasaka Gratis
     function Farms:Init()
 (function()
     local recent,previous={},{}
@@ -209,12 +209,10 @@ end)()
     local farmForcaScroll = CriarFarmScroll(tabFarmForca)
     local farmRebirthScroll = CriarFarmScroll(tabFarmRebirth)
     local farmBossScroll = CriarFarmScroll(tabFarmBoss)
-    local natalScroll = CriarFarmScroll(tabNatal)
     local farmScrolls = {
         farmForcaScroll,
         farmRebirthScroll,
         farmBossScroll,
-        natalScroll,
     }
     local function CriarBotaoFarmScroll(parent, texto, order)
         local btn = Utils.CreateTextButton(parent, {
@@ -259,79 +257,28 @@ end)()
         return btn
     end
 
-    local btnNatalAutoBoss = CriarBotaoFarmScroll(natalScroll, "MATAR BOSSES DE NATAL ⚔️", 2)
-    local btnNatalBossConfig = CriarBotaoFarmScroll(natalScroll, "ESCOLHER BOSS NATAL ⚙️", 3)
-    local natalBossInfo = Instance.new("TextLabel", natalScroll)
-    natalBossInfo.Name = "NatalBossInfo";natalBossInfo.LayoutOrder = 4
-    natalBossInfo.Size = UDim2.new(1,-6,0,48);natalBossInfo.BackgroundTransparency = 1
-    natalBossInfo.Text = "Derrote cada boss natalino, colete o baú correspondente e avance ao próximo."
-    natalBossInfo.TextColor3 = Color3.fromRGB(170,170,178);natalBossInfo.Font = Enum.Font.Gotham
-    natalBossInfo.TextSize = 11;natalBossInfo.TextWrapped = true
-    natalBossInfo.TextXAlignment = Enum.TextXAlignment.Left;natalBossInfo.TextYAlignment = Enum.TextYAlignment.Center
--- ARASAKA_NATAL_AUTOSHOP_BEGIN
-    local natalShop = { Enabled = false, Generation = 0, Items = {}, Order = {}, Selected = {}, NextAttempt = {}, ModalGui = nil, RenderItems = nil, ModalInfo = nil }
-    local btnNatalShopOpen = CriarBotaoFarmScroll(natalScroll, "SHOP", 5)
-    btnNatalShopOpen.Text = "SHOP // VER ITENS"
-    local btnNatalShopToggle = CriarBotaoFarmScroll(natalScroll, "AUTO BUY", 6)
-    local natalShopStatus = Instance.new("TextLabel", natalScroll)
-    natalShopStatus.Name = "NatalShopStatus"; natalShopStatus.LayoutOrder = 7
-    natalShopStatus.Size = UDim2.new(1, -6, 0, 30); natalShopStatus.BackgroundTransparency = 1
-    natalShopStatus.Text = "Status: carregando loja de Natal."
-    natalShopStatus.TextColor3 = Color3.fromRGB(170, 170, 178); natalShopStatus.Font = Enum.Font.Gotham
-    natalShopStatus.TextSize = 11; natalShopStatus.TextWrapped = true
-    natalShopStatus.TextXAlignment = Enum.TextXAlignment.Left
-    local natalShopSelectionInfo = Instance.new("TextLabel", natalScroll)
-    natalShopSelectionInfo.Name = "NatalShopSelectionInfo"; natalShopSelectionInfo.LayoutOrder = 8
-    natalShopSelectionInfo.Size = UDim2.new(1, -6, 0, 24); natalShopSelectionInfo.BackgroundTransparency = 1
-    natalShopSelectionInfo.Text = "Selecionados: 0 // escolha pelo botão SHOP"
-    natalShopSelectionInfo.TextColor3 = Color3.fromRGB(205, 205, 205); natalShopSelectionInfo.Font = Enum.Font.GothamBold
-    natalShopSelectionInfo.TextSize = 11; natalShopSelectionInfo.TextXAlignment = Enum.TextXAlignment.Left
 
-    local function getNatalShopRows()
         local playerGui = player:FindFirstChild("PlayerGui") or player:FindFirstChildOfClass("PlayerGui")
         local shopGui = playerGui and playerGui:FindFirstChild("christmasShopGui")
         local upgrades = shopGui and shopGui:FindFirstChild("Upgrades")
         return upgrades and upgrades:FindFirstChild("Rows")
     end
 
-    local function getNatalShopCard(itemId)
-        local rows = getNatalShopRows()
         return rows and rows:FindFirstChild(itemId)
     end
 
-    local function selectedNatalShopCount()
         local count = 0
-        for _, itemId in ipairs(natalShop.Order) do
-            if natalShop.Selected[itemId] then count += 1 end
         end
         return count
     end
 
-    local function updateNatalShopControls()
-        local count = selectedNatalShopCount()
-        natalShopSelectionInfo.Text = "Selecionados: " .. tostring(count) .. " // escolha pelo botão SHOP"
-        if natalShop.ModalInfo then
-            natalShop.ModalInfo.Text = tostring(count) .. " item(ns) selecionado(s)."
         end
-        if natalShop.Enabled then
-            btnNatalShopToggle.Text = "AUTO BUY: ON "
-            btnNatalShopToggle.BackgroundColor3 = Color3.fromRGB(40, 160, 40)
-            btnNatalShopToggle.Active = true
         elseif count > 0 then
-            btnNatalShopToggle.Text = "AUTO BUY: OFF "
-            btnNatalShopToggle.BackgroundColor3 = Color3.fromRGB(180, 30, 30)
-            btnNatalShopToggle.Active = true
         else
-            btnNatalShopToggle.Text = "AUTO BUY: ESCOLHA ITENS"
-            btnNatalShopToggle.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
-            btnNatalShopToggle.Active = false
         end
     end
 
-    local function scanNatalShopCatalog()
-        local rows = getNatalShopRows()
         if not rows then
-            natalShopStatus.Text = "Status: loja de Natal não carregada; abra a loja e tente novamente."
             return 0
         end
         local found = {}
@@ -359,20 +306,11 @@ end)()
             if a.order == b.order then return a.id < b.id end
             return a.order < b.order
         end)
-        natalShop.Items, natalShop.Order = {}, {}
         for _, item in ipairs(found) do
-            natalShop.Items[item.id] = item
-            table.insert(natalShop.Order, item.id)
-            if natalShop.Selected[item.id] == nil then natalShop.Selected[item.id] = false end
         end
-        updateNatalShopControls()
-        if natalShop.RenderItems then natalShop.RenderItems() end
-        natalShopStatus.Text = "Status: " .. tostring(#natalShop.Order) .. " itens encontrados na loja de Natal."
-        return #natalShop.Order
     end
 
     local function itemStockText(itemId)
-        local card = getNatalShopCard(itemId)
         local button = card and card:FindFirstChild("UpgradeButton", true)
         local label = button and button:FindFirstChild("ButtonLabel", true)
         local overlay = card and card:FindFirstChild("StockOverlay", true)
@@ -383,27 +321,16 @@ end)()
         return buttonText ~= "" and buttonText or "INDISPONÍVEL", false
     end
 
-    local function closeNatalShopModal()
-        natalShop.RenderItems = nil
-        natalShop.ModalInfo = nil
-        if natalShop.ModalGui then pcall(function() natalShop.ModalGui:Destroy() end) end
-        natalShop.ModalGui = nil
     end
 
-    local function openNatalShopModal()
-        scanNatalShopCatalog()
         local playerGui = player:FindFirstChild("PlayerGui") or player:FindFirstChildOfClass("PlayerGui")
         if not playerGui then
-            natalShopStatus.Text = "Status: interface do jogador indisponível."
             return
         end
-        local old = playerGui:FindFirstChild("ArasakaNatalShopModal")
         if old then pcall(function() old:Destroy() end) end
         local modalGui = Instance.new("ScreenGui")
-        modalGui.Name = "ArasakaNatalShopModal"; modalGui.IgnoreGuiInset = true
         modalGui.ResetOnSpawn = false; modalGui.DisplayOrder = 1000
         modalGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling; modalGui.Parent = playerGui
-        natalShop.ModalGui = modalGui
 
         local dim = Instance.new("Frame", modalGui)
         dim.Name = "Dim"; dim.Size = UDim2.fromScale(1, 1); dim.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
@@ -420,7 +347,6 @@ end)()
 
         local title = Instance.new("TextLabel", panel)
         title.Name = "Title"; title.Position = UDim2.new(0, 16, 0, 10); title.Size = UDim2.new(1, -72, 0, 26)
-        title.BackgroundTransparency = 1; title.Text = "ARASAKA // SHOP NATAL"
         title.TextColor3 = Color3.fromRGB(245, 245, 248); title.Font = Enum.Font.GothamBlack
         title.TextSize = 14; title.TextXAlignment = Enum.TextXAlignment.Left; title.ZIndex = 22
         local close = Instance.new("TextButton", panel)
@@ -428,7 +354,6 @@ end)()
         close.BackgroundColor3 = Color3.fromRGB(35, 15, 17); close.BorderSizePixel = 0; close.Text = "X"
         close.TextColor3 = Color3.fromRGB(235, 80, 85); close.Font = Enum.Font.GothamBlack
         close.TextSize = 12; close.ZIndex = 22; Instance.new("UICorner", close).CornerRadius = UDim.new(0, 5)
-        close.Activated:Connect(closeNatalShopModal)
 
         local list = Instance.new("ScrollingFrame", panel)
         list.Name = "Items"; list.Position = UDim2.new(0, 12, 0, 48); list.Size = UDim2.new(1, -24, 1, -132)
@@ -446,7 +371,6 @@ end)()
         info.Name = "SelectionInfo"; info.Position = UDim2.new(0, 16, 1, -75); info.Size = UDim2.new(1, -32, 0, 20)
         info.BackgroundTransparency = 1; info.TextColor3 = Color3.fromRGB(180, 180, 188)
         info.Font = Enum.Font.Gotham; info.TextSize = 10; info.TextXAlignment = Enum.TextXAlignment.Left; info.ZIndex = 22
-        natalShop.ModalInfo = info
 
         local function makeFooterButton(textValue, xScale, widthScale, color)
             local button = Instance.new("TextButton", panel)
@@ -460,11 +384,9 @@ end)()
         local done = makeFooterButton("FECHAR // DEPOIS ATIVE AUTO BUY", 0.5, 0.5, Color3.fromRGB(145, 25, 35))
         refresh.Activated:Connect(function()
             playClickSound()
-            scanNatalShopCatalog()
         end)
         done.Activated:Connect(function()
             playClickSound()
-            closeNatalShopModal()
         end)
 
         local function renderItems()
@@ -473,10 +395,7 @@ end)()
                     child:Destroy()
                 end
             end
-            for index, itemId in ipairs(natalShop.Order) do
                 local capturedId = itemId
-                local item = natalShop.Items[capturedId]
-                local selected = natalShop.Selected[capturedId] == true
                 local stockText, available = itemStockText(capturedId)
                 local row = Instance.new("TextButton", list)
                 row.Name = "Item_" .. capturedId; row.LayoutOrder = index
@@ -514,81 +433,47 @@ end)()
                 badge.Font = Enum.Font.GothamBold; badge.TextSize = 8; badge.TextXAlignment = Enum.TextXAlignment.Right; badge.ZIndex = 24
                 row.Activated:Connect(function()
                     playClickSound()
-                    natalShop.Selected[capturedId] = not natalShop.Selected[capturedId]
-                    updateNatalShopControls()
                     renderItems()
                 end)
             end
-            updateNatalShopControls()
         end
-        natalShop.RenderItems = renderItems
         renderItems()
     end
 
-    local function getNatalShopCurrency()
         local currencies = player:FindFirstChild("GymCurrencies")
         return currencies and currencies:FindFirstChild("CandyCanes")
     end
 
-    local function setNatalShopEnabled(enabled)
-        if enabled and selectedNatalShopCount() == 0 then
-            natalShopStatus.Text = "Status: abra SHOP e marque os itens que deseja comprar."
-            updateNatalShopControls()
             return
         end
-        natalShop.Generation += 1
-        local generation = natalShop.Generation
-        natalShop.Enabled = enabled == true
-        updateNatalShopControls()
-        if not natalShop.Enabled then
-            natalShopStatus.Text = "Status: Auto Buy natalino desativado."
             return
         end
-        if #natalShop.Order == 0 then scanNatalShopCatalog() end
         task.spawn(function()
-            while Core:IsAlive() and natalShop.Enabled and natalShop.Generation == generation do
                 local hasSelection = false
-                for _, itemId in ipairs(natalShop.Order) do
-                    if not (Core:IsAlive() and natalShop.Enabled and natalShop.Generation == generation) then break end
-                    if natalShop.Selected[itemId] then
                         hasSelection = true
                         local now = os.clock()
-                        if now >= (natalShop.NextAttempt[itemId] or 0) then
-                            local item = natalShop.Items[itemId]
                             local itemName = type(item) == "table" and item.name or itemId
-                            local card = getNatalShopCard(itemId)
                             local button = card and card:FindFirstChild("UpgradeButton", true)
                             local buttonLabel = button and button:FindFirstChild("ButtonLabel", true)
                             local stockOverlay = card and card:FindFirstChild("StockOverlay", true)
                             local buttonText = string.upper(tostring(buttonLabel and buttonLabel.Text or ""))
                             local currentMap = player:FindFirstChild("currentMap")
                             if not card or not button or not buttonLabel then
-                                natalShopStatus.Text = "Status: aguardando a loja de Natal carregar."
                             elseif not currentMap or currentMap.Value ~= "ChristmasGym" then
-                                natalShopStatus.Text = "Status: entre na ChristmasGym para comprar os itens."
                             elseif string.find(buttonText, "OUT OF STOCK", 1, true) or (stockOverlay and stockOverlay.Visible) then
-                                natalShopStatus.Text = "Status: aguardando estoque de " .. itemName .. "."
                             elseif not string.find(buttonText, "BUY", 1, true) then
-                                natalShopStatus.Text = "Status: item indisponível — " .. itemName .. "."
                             elseif type(firesignal) ~= "function" then
-                                natalShopStatus.Text = "Status: o executor não disponibilizou o acionamento da loja."
                             else
-                                local currency = getNatalShopCurrency()
                                 local beforeCurrency = currency and tonumber(currency.Value)
                                 local ownedAttribute = "ChristmasShop_" .. itemId
                                 local beforeOwned = tonumber(player:GetAttribute(ownedAttribute)) or 0
-                                natalShop.NextAttempt[itemId] = now + 10
-                                natalShopStatus.Text = "Status: comprando " .. itemName .. "."
                                 local ok, err = pcall(function()
                                     firesignal(button.Activated)
                                 end)
                                 if not ok then
-                                    natalShopStatus.Text = "Status: falha ao acionar a compra de " .. itemName .. "."
-                                    warn("[ARASAKA NATAL SHOP]", err)
                                 else
                                     local confirmed = false
                                     local deadline = os.clock() + 1.5
-                                    while Core:IsAlive() and natalShop.Enabled and natalShop.Generation == generation and os.clock() < deadline do
                                         task.wait(0.1)
                                         local currentOwned = tonumber(player:GetAttribute(ownedAttribute)) or beforeOwned
                                         local currentCurrency = currency and tonumber(currency.Value)
@@ -602,74 +487,34 @@ end)()
                                         end
                                     end
                                     if confirmed then
-                                        natalShopStatus.Text = "Status: compra confirmada — " .. itemName .. "."
                                     else
-                                        natalShopStatus.Text = "Status: compra não confirmada — confira estoque e Candy Canes."
                                     end
-                                    if natalShop.RenderItems then natalShop.RenderItems() end
                                 end
                             end
                         end
                     end
                 end
-                if not hasSelection then natalShopStatus.Text = "Status: marque os itens que deseja comprar." end
                 task.wait(1.5)
             end
         end)
     end
 
-    btnNatalShopOpen.Activated:Connect(function()
         playClickSound()
-        openNatalShopModal()
     end)
-    btnNatalShopToggle.Activated:Connect(function()
         playClickSound()
-        setNatalShopEnabled(not natalShop.Enabled)
     end)
-    scanNatalShopCatalog()
-    updateNatalShopControls()
--- ARASAKA_NATAL_AUTOSHOP_END
 
     local autoFarmActive, autoRepsActive, autoUnifiedFarmActive, travarLocalActive = false, false, false, false
-    local btnNatalCorridorTest = CriarBotaoFarmScroll(natalScroll, "AUTO BOSS CORREDOR // TESTE", 9)
-    local natalCorridorTestStatus = Instance.new("TextLabel", natalScroll)
-    natalCorridorTestStatus.Name = "NatalCorridorTestStatus"; natalCorridorTestStatus.LayoutOrder = 10
-    natalCorridorTestStatus.Size = UDim2.new(1, -6, 0, 30); natalCorridorTestStatus.BackgroundTransparency = 1
-    natalCorridorTestStatus.Text = "Teste separado: Gilded Gingerbread Wanderer."
-    natalCorridorTestStatus.TextColor3 = Color3.fromRGB(170, 170, 178); natalCorridorTestStatus.Font = Enum.Font.Gotham
-    natalCorridorTestStatus.TextSize = 11; natalCorridorTestStatus.TextWrapped = true
-    natalCorridorTestStatus.TextXAlignment = Enum.TextXAlignment.Left
-    local natalCorridorTestActive = false
-    local natalCorridorTestGeneration = 0
-    local natalCorridorSavedCharacter, natalCorridorSavedCFrame = nil, nil
-    local natalCorridorCapturedFarm = false
-    local function updateNatalCorridorTestButton()
-        btnNatalCorridorTest.Text = natalCorridorTestActive and "AUTO BOSS CORREDOR // ON " or "AUTO BOSS CORREDOR // TESTE: OFF "
-        btnNatalCorridorTest.BackgroundColor3 = Color3.fromRGB(14, 14, 14)
     end
-    updateNatalCorridorTestButton()
 
     -- ARASAKA_NORTHEN_LIGHTS_AUTO_BEGIN
     local NL_MACHINE_TAG = "TimedEventMachine"
     local NL_EVENT_ID = "NorthernLights"
     local nlAutoActive = false
     local nlGeneration = 0
-    local btnNatalLightsAuto = CriarBotaoFarmScroll(natalScroll, "NORTHEN LIGHTS AUTO", 11)
-    local natalLightsStatus = Instance.new("TextLabel", natalScroll)
-    natalLightsStatus.Name = "NatalLightsStatus"; natalLightsStatus.LayoutOrder = 12
-    natalLightsStatus.Size = UDim2.new(1, -6, 0, 44); natalLightsStatus.BackgroundTransparency = 1
-    natalLightsStatus.Text = "Northen Lights Auto: OFF. Ative para ir a maquina do evento e voltar ao peso depois."
-    natalLightsStatus.TextColor3 = Color3.fromRGB(170, 170, 178); natalLightsStatus.Font = Enum.Font.Gotham
-    natalLightsStatus.TextSize = 11; natalLightsStatus.TextWrapped = true
-    natalLightsStatus.TextXAlignment = Enum.TextXAlignment.Left; natalLightsStatus.TextYAlignment = Enum.TextYAlignment.Center
     local function setNLStatus(text)
-        pcall(function() if natalLightsStatus.Parent then natalLightsStatus.Text = text end end)
     end
-    local function updateNatalLightsButton()
-        btnNatalLightsAuto.Text = nlAutoActive and "NORTHEN LIGHTS AUTO: ON" or "NORTHEN LIGHTS AUTO: OFF"
-        btnNatalLightsAuto.BackgroundColor3 = Color3.fromRGB(14, 14, 14)
     end
-    updateNatalLightsButton()
 
     local NL_TE = nil
     local function nlGetTimedEvents()
@@ -1108,12 +953,10 @@ end)()
             setNLStatus("Nao foi possivel iniciar o worker do Northern Lights Auto.")
         end
     end
-    btnNatalLightsAuto.Activated:Connect(function()
         playClickSound()
         nlAutoActive = not nlAutoActive
         nlGeneration += 1
         nlTrace("toggle ->", nlAutoActive and "ON" or "OFF", "inputHa=", nlLastUserInputAt and string.format("%.2fs", os.clock() - nlLastUserInputAt) or "nunca")
-        updateNatalLightsButton()
         if nlAutoActive then
             setNLStatus("Northern Lights Auto: ON. Procurando o evento...")
             nlStartWorker()
@@ -1133,10 +976,6 @@ end)()
     local bossEventMode = "Normal"
     local bossRuntimeEpoch = 0
     local activeBossChestTargetName = nil
-    local function updateNatalBossButton()
-        local active=autoFarmActive and bossEventMode=="Natal"
-        btnNatalAutoBoss.Text=active and "AUTO BOSS NATAL: ON "or"AUTO BOSS NATAL: OFF "
-        btnNatalAutoBoss.BackgroundColor3=Color3.fromRGB(14,14,14)
     end
     local function getActiveBossChestPrompt()
         if activeBossChestTargetName and CHRISTMAS_BOSSES_BY_NAME[activeBossChestTargetName]then
@@ -1144,21 +983,15 @@ end)()
             if prompt and prompt.Enabled then return prompt end
             return nil
         end
-        if bossEventMode=="Natal"then return nil end
         local chest=workspace:FindFirstChild("BossChest")
         local prompt=chest and chest:FindFirstChildWhichIsA("ProximityPrompt",true)
         if prompt and prompt.Enabled then return prompt end
         return nil
     end
     local NORMAL_BOSS_SELECTION_KEYS={"Boss1","Boss2","Boss3","Boss4","Boss5","Boss6"}
-    local NATAL_BOSS_SELECTION_KEYS={}
-    for _,def in ipairs(CHRISTMAS_BOSSES)do table.insert(NATAL_BOSS_SELECTION_KEYS,def.key)end
-    local BossSelection,NatalBossSelection={},{}
     for _,key in ipairs(NORMAL_BOSS_SELECTION_KEYS)do BossSelection[key]=true end
-    for _,key in ipairs(NATAL_BOSS_SELECTION_KEYS)do NatalBossSelection[key]=true end
     local function isBossAllowedBySelection(name)
         if name=="BossAdmin"or name=="BossRainbow"then return false end
-        if CHRISTMAS_BOSSES_BY_KEY[name]then return bossEventMode=="Natal"and NatalBossSelection[name]==true end
         return bossEventMode=="Normal"and BossSelection[name]==true
     end
     local overlordRebirthActive = false
@@ -2842,7 +2675,6 @@ local function MountBossDamageTeam(Core,p,report)
         end
         local saved=ctrl.Snapshot
         if saved.prepareCharacter~=char then saved.prepareCharacter=char;saved.detached=false;saved.jumpStarted=false end
-        if not saved.detached and Core.BossEventMode~="Natal" then
             if not saved.jumpStarted then
                 saved.jumpStarted=true
                 status("Saindo do treino antes de preparar o time de dano...")
@@ -2866,8 +2698,6 @@ local function MountBossDamageTeam(Core,p,report)
         end
         local team=best(pets,capacity());local aura=best(auras,1)[1]
         if #team==0 then team=saved.pets end
-        if Core.BossEventMode=="Natal" then team=saved.pets end
-        if Core.BossEventMode~="Natal" and not switchDamagePets(team,abort,options and options.UnequipBeforeJump and not saved.petAttempted)then
             saved.petAttempted=true
             status("Troca de pets pendente; a próxima tentativa continua sem reiniciar o pulo.")
             return false
@@ -2908,7 +2738,6 @@ local function MountBossDamageTeam(Core,p,report)
         root.Anchored=false;hum.PlatformStand=false;hum:UnequipTools()
         root.CFrame=saved.position;root.AssemblyLinearVelocity=Vector3.zero;root.AssemblyAngularVelocity=Vector3.zero
         task.wait(.25)
-        if Core.BossEventMode~="Natal" and not switchDamagePets(saved.pets,abort,false)then status("Time anterior ainda não confirmado.");return false end
         if not auraAction(saved.aura,abort)then return false end
         local final=equipped();if not final then return false end
         if(root.Position-saved.position.Position).Magnitude>15 then root.CFrame=saved.position end
@@ -2998,7 +2827,6 @@ end
     local function updateDamageTeamButton()DamageTeam.Enabled=true end
     bossTeamStatus.Text="Time de dano automático // ao terminar, restaura o time e o treino anteriores."
     local function restoreBossFarm(abort)
-        if Core.BossEventMode=="Natal" then return true end
         if DamageTeam.Snapshot then return DamageTeam.Restore(abort)end
         return RestoreFarmContext(abort)
     end
@@ -3027,14 +2855,12 @@ end
     local rewardConnections={}
     local function bindBossRewardEvents()
         local remotes=ReplicatedStorage:FindFirstChild("rEvents");if not remotes then return end
-        local entries={{Mode="Normal",Name=normalBossConfig.CHEST_OPENED_EVENT_NAME or "bossChestOpenedEvent"},{Mode="Natal",Name="christmasBossChestOpened"}}
         for _,entry in ipairs(entries)do
             local remote=remotes:FindFirstChild(entry.Name)
             if remote and remote:IsA("RemoteEvent")and not rewardConnections[remote]then
                 rewardConnections[remote]=Core:TrackConnection("BossDamageTeam",remote.OnClientEvent:Connect(function(chest)
                     if entry.Mode==bossEventMode then
                         local seasonal=isChristmasBossTarget(BossReward.Target)
-                        if (entry.Mode=="Natal"and seasonal)or(entry.Mode=="Normal"and not seasonal)then confirmBossReward(chest)end
                     end
                 end))or true
             end
@@ -3067,7 +2893,6 @@ end
     local function bossRewardUnavailable()
         if BossReward.Unavailable then return true end
         if not BossReward.Awaiting or os.clock()-(BossReward.WaitStarted or os.clock())<8 then return false end
-        if bossEventMode=="Natal" and os.clock()-(BossReward.WaitStarted or os.clock())>=25 then BossReward.Unavailable=true;BossReward.UnavailableReason="Tempo de coleta esgotado";return true end
         if bossEventMode=="Normal"then
             local eligible=player:GetAttribute(normalBossConfig.CHEST_ELIGIBLE_ATTRIBUTE or"BossChestEligible")
             local pending=player:GetAttribute(normalBossConfig.CHEST_PENDING_ATTRIBUTE or"BossChestPending")
@@ -3086,7 +2911,6 @@ end
         if BossReward.Claimed then return true end
         -- A previous chest must not interrupt a live fight or become this cycle's reward.
         if not BossReward.Awaiting then return false end
-        if (bossEventMode=="Normal"or bossEventMode=="Natal")and normalBossChestClaimed then BossReward.Claimed=true;return true end
         local prompt=getActiveBossChestPrompt()
         if not prompt or not prompt.Parent or not prompt.Enabled then return false end
         local chest=prompt:FindFirstAncestorOfClass("Model")
@@ -3244,14 +3068,12 @@ end
     local BOSS_STREAM_POS={Cookie=Vector3.new(-19067.9,151.7,-17878.9),Frostfang=Vector3.new(-20907,210.5,-17721.8),Peppermint=Vector3.new(-19231.5,280.1,-17439.9),Krampus=Vector3.new(-20827.8,350.9,-17171.9)}
     local function getBossTargetPositionForKey(key)
         local def=CHRISTMAS_BOSSES_BY_KEY[key]
-        if def then local target=nil;local wantId=BOSS_ID_BY_NAME[def.name];for _,m in ipairs(workspace:GetChildren())do if m.Name==def.name and m:IsA("Model")then local id=m:GetAttribute("BossId");local idOk=(wantId==nil) or id==nil or id==wantId;local hp=m:GetAttribute("Health");if idOk and(hp==nil or hp>0)then target=m;break end end end;if target then BOSS_STREAM_POS[key]=target:GetPivot().Position;return getBossTargetInstancePosition(target)end;if bossEventMode=="Natal" then local sp=BOSS_STREAM_POS[key];if sp then task.spawn(function()pcall(function()player:RequestStreamAroundAsync(sp)end)end)end end;return nil end
         local events=workspace:FindFirstChild("Events");local arena=events and events:FindFirstChild("BossArena")
         local target=arena and arena:FindFirstChild(key);if target then local hp=target:GetAttribute("Health");if hp~=nil and hp<=0 then return nil end;return getBossTargetInstancePosition(target)end
         return nil
     end
     local function getQueuedBossTargetPosition()
         local keys={}
-        if bossEventMode=="Natal"then for _,key in ipairs(NATAL_BOSS_SELECTION_KEYS)do if NatalBossSelection[key]then table.insert(keys,1,key)end end
         else for _,key in ipairs(NORMAL_BOSS_SELECTION_KEYS)do if BossSelection[key]then table.insert(keys,key)end end end
         local signature=bossEventMode..":"..table.concat(keys,"|")
         if bossSequence.Signature~=signature then bossSequence.Mode=bossEventMode;bossSequence.Signature=signature;bossSequence.Keys=keys;bossSequence.Index=1;bossSequence.Candidate=nil end
@@ -3298,7 +3120,6 @@ end
         Core:ResetBossAltitude("Normal", true)
     end
     local function jumpBeforeFarmReturn()
-        if Core.BossEventMode=="Natal" then return end
         local char = player.Character
         local hum = char and char:FindFirstChildOfClass("Humanoid")
         local root = char and char:FindFirstChild("HumanoidRootPart")
@@ -3333,7 +3154,6 @@ end
         end
         return getQueuedBossTargetPosition()
     end
-    BossAutoEnabled = function() return autoFarmActive and (bossEventMode=="Normal"or bossEventMode=="Natal") end
     BossPriorityNow = function()
         if not autoFarmActive then return false end
         if bossReturnDeadline or Core.BossReturnPending then return true, "returning" end
@@ -3359,7 +3179,6 @@ end
         releaseBossChestHold()
     end
     local function pauseAllFarmsForBoss()
-        if Core.BossEventMode=="Natal" then return end
         Core.BossFarmPaused=true
         if bossFarmPauseSnapshot then return end
         pcall(CaptureBossReturnContext)
@@ -3449,50 +3268,23 @@ end
          
     end
 
-    local function finishNatalCorridorTest(message, generation)
-        if generation and generation ~= natalCorridorTestGeneration then return end
-        natalCorridorTestActive = false
-        updateNatalCorridorTestButton()
-        if natalCorridorSavedCharacter and natalCorridorSavedCFrame and player.Character == natalCorridorSavedCharacter then
-            local root = natalCorridorSavedCharacter:FindFirstChild("HumanoidRootPart")
             if root then
-                root.CFrame = natalCorridorSavedCFrame
                 root.AssemblyLinearVelocity = Vector3.zero
                 root.AssemblyAngularVelocity = Vector3.zero
             end
         end
-        natalCorridorSavedCharacter, natalCorridorSavedCFrame = nil, nil
-        if natalCorridorCapturedFarm then
-            natalCorridorCapturedFarm = false
             resumeAllFarmsAfterBoss()
         end
-        if message then natalCorridorTestStatus.Text = message end
     end
 
-    local function toggleNatalCorridorTest()
-        if natalCorridorTestActive then
-            natalCorridorTestGeneration += 1
-            natalCorridorTestActive = false
-            Core:StopWorker("Farms.NatalCorridorTest")
-            finishNatalCorridorTest("Auto Boss Corredor de teste parado.", natalCorridorTestGeneration)
             return
         end
         if autoFarmActive or bossFarmPauseSnapshot or Core.BossFarmPaused or Core.HarvestBossBusy then
-            natalCorridorTestStatus.Text = "Desative o Auto Boss atual e aguarde a restauração da farm para iniciar o teste."
             return
         end
-        natalCorridorTestGeneration += 1
-        local generation = natalCorridorTestGeneration
-        natalCorridorTestActive = true
-        natalCorridorCapturedFarm = false
-        natalCorridorSavedCharacter, natalCorridorSavedCFrame = nil, nil
-        updateNatalCorridorTestButton()
-        natalCorridorTestStatus.Text = "Aguardando o Gilded Gingerbread Wanderer aparecer."
-        local started = Core:StartWorker("Farms.NatalCorridorTest", function(isAlive)
             local leftHand = true
             local sawTarget = false
             local finishMessage = "Auto Boss Corredor de teste parado."
-            while isAlive() and natalCorridorTestActive and natalCorridorTestGeneration == generation do
                 if autoFarmActive or Core.HarvestBossBusy then
                     finishMessage = "Teste encerrado: outro Auto Boss assumiu o controle."
                     break
@@ -3504,7 +3296,6 @@ end
                         finishMessage = "O Wanderer saiu do corredor; teste encerrado."
                         break
                     end
-                    natalCorridorTestStatus.Text = "Aguardando o Gilded Gingerbread Wanderer aparecer."
                     task.wait(0.5)
                 elseif hitsLeft <= 0 then
                     finishMessage = "Wanderer atingido 20/20 vezes; teste concluído."
@@ -3515,18 +3306,12 @@ end
                     local humanoid = character and character:FindFirstChildOfClass("Humanoid")
                     local root = character and character:FindFirstChild("HumanoidRootPart")
                     if not humanoid or humanoid.Health <= 0 or not root then
-                        natalCorridorTestStatus.Text = "Aguardando o personagem ficar pronto."
                     else
-                        if not natalCorridorCapturedFarm then
                             if bossFarmPauseSnapshot or Core.BossFarmPaused then
                                 finishMessage = "Teste encerrado: outra rotina já pausou a farm."
                                 break
                             end
-                            natalCorridorSavedCharacter, natalCorridorSavedCFrame = character, root.CFrame
                             pauseAllFarmsForBoss()
-                            natalCorridorCapturedFarm = true
-                        elseif character ~= natalCorridorSavedCharacter then
-                            natalCorridorSavedCharacter, natalCorridorSavedCFrame = character, root.CFrame
                         end
 
                         local targetPart = target:FindFirstChild("RootPart") or target.PrimaryPart
@@ -3546,27 +3331,17 @@ end
                             end
                             local currentHitsLeft = tonumber(target:GetAttribute("GingerbreadHitsLeft")) or hitsLeft
                             local hitsRegistered = math.clamp(20 - currentHitsLeft, 0, 20)
-                            natalCorridorTestStatus.Text = string.format("Gilded Gingerbread Wanderer // golpes registrados: %d / 20", hitsRegistered)
                         else
-                            natalCorridorTestStatus.Text = "Aguardando o ponto de ataque do Wanderer."
                         end
                     end
                     task.wait(0.12)
                 end
             end
-            finishNatalCorridorTest(finishMessage, generation)
         end)
         if not started then
-            finishNatalCorridorTest("Não foi possível iniciar o worker do teste.", generation)
         end
     end
 
-    Core:AddCleanup("NatalCorridorTest", function()
-        if natalCorridorTestActive then
-            natalCorridorTestGeneration += 1
-            natalCorridorTestActive = false
-            Core:StopWorker("Farms.NatalCorridorTest")
-            finishNatalCorridorTest("Teste do corredor encerrado ao descarregar o script.", natalCorridorTestGeneration)
         end
     end)
 
@@ -3603,11 +3378,9 @@ end
                         if finished then
                             if stopped()then return end
                             local previousPrompt=BossReward.Prompt
-                            if previousPrompt and(bossEventMode=="Normal"or bossEventMode=="Natal")then refusedBossChestPrompts[previousPrompt]=true end
                             Core.LastBossCycle={Target=BossReward.Target,Mode=BossReward.Mode,Claimed=bossChestCollected,
                                 UnavailableReason=BossReward.UnavailableReason,Returned=true,FinishedAt=os.clock(),Cycle=BossReward.Cycle}
                             releaseBossChestHold()
-                            if bossEventMode=="Natal" then resetBossSelectionSequence() end
                             local nextPos,nextTarget=getQueuedBossTargetPosition()
                             if nextPos and nextTarget then
                                 resetBossCycleState();bossTeamStatus.Text="Baú coletado // próximo boss: "..nextTarget.Name
@@ -3649,7 +3422,6 @@ end
                     elseif bossCycleInArena then
                         lastBossSeen=false
                         local pending=player:GetAttribute(normalBossConfig.CHEST_PENDING_ATTRIBUTE or "BossChestPending")==true
-                        local chestPrompt=(bossEventMode=="Normal"or bossEventMode=="Natal")and getActiveBossChestPrompt()
                         local seasonal=isChristmasBossTarget(BossReward.Target)
                         bossReturnDeadline=os.clock()+((pending or chestPrompt or seasonal)and 45 or 6)
                         BossReward.Awaiting=true;BossReward.WaitStarted=os.clock();holdNearBossChest()
@@ -3689,32 +3461,22 @@ end
     end
 
     local function refreshBossConfigButtonText()
-        local normalCount,natalCount=0,0
         for _,key in ipairs(NORMAL_BOSS_SELECTION_KEYS)do if BossSelection[key]then normalCount+=1 end end
-        for _,key in ipairs(NATAL_BOSS_SELECTION_KEYS)do if NatalBossSelection[key]then natalCount+=1 end end
         btnBossConfig.Text=normalCount==#NORMAL_BOSS_SELECTION_KEYS and "CONFIGURAR BOSSES ⚙️ // TODOS"
             or string.format("CONFIGURAR BOSSES ⚙️ // %d/%d",normalCount,#NORMAL_BOSS_SELECTION_KEYS)
-        btnNatalBossConfig.Text=string.format("ESCOLHER BOSS NATAL ⚙️ // %d/%d",natalCount,#NATAL_BOSS_SELECTION_KEYS)
     end
-    local function openBossSelectionMenu(natalOnly)
         local old=targetGui:FindFirstChild("ArasakaBossSelection_Gui");if old then old:Destroy()end
         local gui=Instance.new("ScreenGui",targetGui);gui.AutoLocalize=false;gui.Name="ArasakaBossSelection_Gui";gui.IgnoreGuiInset=true;gui.ResetOnSpawn=false;gui.DisplayOrder=7000
         local shade=Instance.new("TextButton",gui);shade.Size=UDim2.fromScale(1,1);shade.BackgroundColor3=Color3.new(0,0,0);shade.BackgroundTransparency=.30;shade.BorderSizePixel=0;shade.Text="";shade.AutoButtonColor=false
-        local panel=Instance.new("Frame",gui);panel.AnchorPoint=Vector2.new(.5,.5);panel.Position=UDim2.fromScale(.5,.5);panel.Size=UDim2.new(0,430,0,natalOnly and 395 or 438);panel.BackgroundColor3=Color3.fromRGB(7,7,7);panel.BorderSizePixel=0
         Instance.new("UICorner",panel).CornerRadius=UDim.new(0,5);local ps=Instance.new("UIStroke",panel);ps.Color=Color3.fromRGB(150,25,25);ps.Thickness=1
         if UserInputService.TouchEnabled then local scale=Instance.new("UIScale",panel);local cam=workspace.CurrentCamera;local vx=cam and cam.ViewportSize.X or 1280;local vy=cam and cam.ViewportSize.Y or 720;scale.Scale=math.clamp(math.min(vx/850,vy/620),.72,1)end
         local top=Instance.new("Frame",panel);top.Size=UDim2.new(1,0,0,3);top.BackgroundColor3=Color3.fromRGB(236,64,88);top.BorderSizePixel=0
         local logo=Instance.new("ImageLabel",panel);logo.Size=UDim2.new(0,32,0,32);logo.Position=UDim2.new(0,15,0,14);logo.BackgroundTransparency=1;logo.Image="rbxassetid://132397224962668";logo.ScaleType=Enum.ScaleType.Fit
         local title=Instance.new("TextLabel",panel);title.Size=UDim2.new(1,-105,0,24);title.Position=UDim2.new(0,56,0,10);title.BackgroundTransparency=1
-        title.Text=natalOnly and "ARASAKA // SELEÇÃO DE BOSSES NATAL"or"ARASAKA // SELEÇÃO DE BOSSES";title.TextColor3=Color3.fromRGB(244,247,252);title.Font=Enum.Font.GothamBlack;title.TextSize=13;title.TextXAlignment=Enum.TextXAlignment.Left
         local sub=Instance.new("TextLabel",panel);sub.Size=UDim2.new(1,-105,0,17);sub.Position=UDim2.new(0,56,0,33);sub.BackgroundTransparency=1
-        sub.Text=natalOnly and "ESCOLHA ENTRE OS BOSSES NATALINOS T1–T5"or"ESCOLHA APENAS OS BOSSES NORMAIS 1–6";sub.TextColor3=Color3.fromRGB(145,40,40);sub.Font=Enum.Font.Code;sub.TextSize=8;sub.TextXAlignment=Enum.TextXAlignment.Left
         local close=Instance.new("TextButton",panel);close.Size=UDim2.new(0,30,0,30);close.Position=UDim2.new(1,-42,0,12);close.BackgroundColor3=Color3.fromRGB(22,12,12);close.BorderSizePixel=0;close.Text="×";close.TextColor3=Color3.fromRGB(220,60,60);close.Font=Enum.Font.GothamBold;close.TextSize=18;Instance.new("UICorner",close).CornerRadius=UDim.new(0,4)
         local separator=Instance.new("Frame",panel);separator.Size=UDim2.new(1,-28,0,1);separator.Position=UDim2.new(0,14,0,59);separator.BackgroundColor3=Color3.fromRGB(42,42,42);separator.BorderSizePixel=0
-        local list=Instance.new("ScrollingFrame",panel);list.Position=UDim2.new(0,14,0,70);list.Size=UDim2.new(1,-28,0,natalOnly and 230 or 276);list.BackgroundTransparency=1;list.BorderSizePixel=0;list.ScrollBarThickness=4;list.ScrollBarImageColor3=Color3.fromRGB(150,25,25);list.ScrollingDirection=Enum.ScrollingDirection.Y
         local layout=Instance.new("UIListLayout",list);layout.Padding=UDim.new(0,5);layout.SortOrder=Enum.SortOrder.LayoutOrder
-        local selection=natalOnly and NatalBossSelection or BossSelection;local rows={}
-        if natalOnly then for _,def in ipairs(CHRISTMAS_BOSSES)do table.insert(rows,{key=def.key,label="NATAL T"..tostring(def.tier),internal=def.name})end
         else rows={{key="Boss1",label="COMUM",internal="Boss1"},{key="Boss2",label="RARO",internal="Boss2"},{key="Boss3",label="ÉPICO",internal="Boss3"},{key="Boss4",label="LENDÁRIO",internal="Boss4"},{key="Boss5",label="MÍSTICO",internal="Boss5"},{key="Boss6",label="BOSS 6",internal="Boss6"}}end
         list.CanvasSize=UDim2.new(0,0,0,#rows*46);local rowButtons={}
         local function repaint(row,button,status)local enabled=selection[row.key]==true;button.BackgroundColor3=enabled and Color3.fromRGB(28,85,28)or Color3.fromRGB(14,14,14);status.Text=enabled and "ATIVO  ✓"or"IGNORAR  ×";status.TextColor3=enabled and Color3.fromRGB(125,255,125)or Color3.fromRGB(220,75,75)end
@@ -3734,7 +3496,6 @@ end
         local function closeMenu()if gui then gui:Destroy()end end;close.Activated:Connect(closeMenu);shade.Activated:Connect(closeMenu)
     end
     btnBossConfig.Activated:Connect(function()playClickSound();openBossSelectionMenu(false)end)
-    btnNatalBossConfig.Activated:Connect(function()playClickSound();openBossSelectionMenu(true)end)
     refreshBossConfigButtonText()
     local function setBossFarmEnabled(enabled, mode)
         if enabled and Core.BossReturnPending then bossTeamStatus.Text="Aguardando restaurar o time e treino anteriores.";return false end
@@ -3747,7 +3508,6 @@ end
             btnFarm.BackgroundColor3 = Color3.fromRGB(180,30,30)
         end
         BossDamageHudState.AutoBossEnabled = autoFarmActive
-        updateNatalBossButton()
         if autoFarmActive then
             currentOffsetY = 45
             damageCount = 0
@@ -3838,8 +3598,6 @@ end
     end
     local bossToggleBusy, lastBossToggleAt = false, -math.huge
     local function toggleBossMode(mode)
-        if natalCorridorTestActive then
-            natalCorridorTestStatus.Text = "Desative o Auto Boss Corredor de teste antes de iniciar outro Auto Boss."
             return
         end
         if bossToggleBusy or os.clock() - lastBossToggleAt < 0.4 then return end
@@ -3881,7 +3639,6 @@ end
             return label
         end
         local bossStatus=statusLabel(farmBossScroll,"BossRuntimeStatus")
-        local natalBossStatus=statusLabel(natalScroll,"NatalBossRuntimeStatus")
         local rebirthStatus=statusLabel(farmRebirthScroll,"RebirthRuntimeStatus")
         local trainingStatus=statusLabel(farmForcaScroll,"TrainingRuntimeStatus")
         local function customReady()
@@ -3902,7 +3659,6 @@ end
                 local hum=character and character:FindFirstChildOfClass("Humanoid")
                 local waiting=not hum or hum.Health<=0
                 local message="Desativado"
-                if autoFarmActive and (bossEventMode=="Normal"or bossEventMode=="Natal")then
                     if waiting then message="Aguardando personagem renascer."
                     elseif bossReturnDeadline then message=bossChestCollected and "Retornando à farm anterior."or"Verificando a recompensa antes do retorno."
                     elseif FarmQuestPaused then message="Aguardando a quest liberar o treino."
@@ -3910,13 +3666,11 @@ end
                     elseif getBossTargetForFarm()then message=DamageTeam.Ready and "Atacando o boss selecionado."or"Preparando o time para atacar o boss."
                     elseif bossCycleInArena then message="Boss derrotado; aguardando o baú."
                     else
-                        local selection=bossEventMode=="Natal"and NatalBossSelection or BossSelection
                         local any=false;for _,selected in pairs(selection)do if selected then any=true;break end end
                         local parts={};for key,selected in pairs(selection)do if selected then table.insert(parts,bossKeyReason(key))end end;message=any and("Aguardando um dos bosses selecionados // "..table.concat(parts," | "))or"Escolha pelo menos um boss nas configurações."
                     end
                 end
                 bossStatus.Text="Status: "..message
-                natalBossStatus.Text="Status: "..message
                 local farming=customRebirthActive or targetRebirthActive or autoRepsActive or autoUnifiedFarmActive or farmOpActive or mainStrengthOpActive
                 local farmMessage="Farm desativada; ative uma função para começar."
                 if farming then
@@ -3942,10 +3696,7 @@ end
     end)()
 
     btnFarm.Activated:Connect(function()toggleBossMode("Normal")end)
-    btnNatalAutoBoss.Activated:Connect(function()toggleBossMode("Natal")end)
-    btnNatalCorridorTest.Activated:Connect(function()
         playClickSound()
-        toggleNatalCorridorTest()
     end)
     btnTravarLocal.Activated:Connect(function()
         if Core.MasteryRunning then return end
@@ -4218,4 +3969,3 @@ end
         end
     end
     Core:RegisterModule("Farms", Farms)
-    local farmsOk, farmsErr = Core:StartModule("Farms")
