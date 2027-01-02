@@ -1,5 +1,5 @@
 -- chat.lua ? Aba "Chat" do Arasaka Gratis
-function Chat:Build(tabChat, playClickSound)
+function Chat:Build(UI.Tabs["Chat"].container, playClickSound)
     local Http = game:GetService("HttpService")
     local player = game:GetService("Players").LocalPlayer
     local endpoint = "wss://chatprivado-cwu3.onrender.com/chat"
@@ -100,7 +100,7 @@ return I
         obj.Parent=parent
         return obj
     end
-    local holder=make("Frame",{Name="ArasakaSharedChat",Size=UDim2.new(1,-20,1,-20),Position=UDim2.fromOffset(10,10),BackgroundTransparency=1},tabChat)
+    local holder=make("Frame",{Name="ArasakaSharedChat",Size=UDim2.new(1,-20,1,-20),Position=UDim2.fromOffset(10,10),BackgroundTransparency=1},UI.Tabs["Chat"].container)
     local function label(text,pos,size,color)
         return make("TextLabel",{Text=text,Position=pos,Size=size,BackgroundTransparency=1,
             TextColor3=color or Color3.fromRGB(245,245,245),TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true},holder)
@@ -295,11 +295,11 @@ return I
         return os.date("!%H:%M",math.floor(value)-10800)
     end
     -- Independent overlay: remains visible while the hub is minimized.
-    local toastGui=make("ScreenGui",{AutoLocalize=false,Name="ArasakaChatNotifications",ResetOnSpawn=false,DisplayOrder=900,IgnoreGuiInset=false,ZIndexBehavior=Enum.ZIndexBehavior.Sibling},tabChat:FindFirstAncestorOfClass("ScreenGui").Parent)
+    local toastGui=make("ScreenGui",{AutoLocalize=false,Name="ArasakaChatNotifications",ResetOnSpawn=false,DisplayOrder=900,IgnoreGuiInset=false,ZIndexBehavior=Enum.ZIndexBehavior.Sibling},UI.Tabs["Chat"].container:FindFirstAncestorOfClass("ScreenGui").Parent)
     local Tween=game:GetService("TweenService")
     local queue,showing={},false
     local function readingChat()
-        local node=tabChat
+        local node=UI.Tabs["Chat"].container
         while node do
             if node:IsA("GuiObject") and not node.Visible then return false end
             if node:IsA("ScreenGui") then return node.Enabled end
