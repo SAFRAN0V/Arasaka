@@ -1,3 +1,6 @@
+-- inicio.lua — Aba "Início" do Arasaka Gratis
+-- Executado após Hub.lua (que cria a UI, Core, Utils, abas, etc.)
+
     local introTop = Instance.new("Frame", tabInicio)
     introTop.Size = UDim2.new(1, -20, 0, 70)
     introTop.Position = UDim2.new(0, 10, 0, 8)
