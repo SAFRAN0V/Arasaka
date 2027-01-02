@@ -1,7 +1,7 @@
 -- teleportes.lua ? Aba "Teleportes" do Arasaka Gratis
     function Teleports:Init()
         Utils.PerfBegin("TELEPORTES_UI")
-    local teleScroll = Instance.new("ScrollingFrame", tabTeleports)
+    local teleScroll = Instance.new("ScrollingFrame", UI.Tabs["Teleportes"].container)
     teleScroll.Size = UDim2.new(1, -20, 1, -10)
     teleScroll.Position = UDim2.new(0, 10, 0, 5)
     teleScroll.BackgroundTransparency = 1
