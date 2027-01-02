@@ -1,7 +1,7 @@
 -- pets.lua ? Aba "Pets" do Arasaka Gratis
     function Pets:Init()
         Utils.PerfBegin("PETS_UI")
-    local petScroll = Instance.new("ScrollingFrame", tabPets)
+    local petScroll = Instance.new("ScrollingFrame", UI.Tabs["Pets"].container)
     petScroll.Size = UDim2.new(1, -20, 1, -30)
     petScroll.Position = UDim2.new(0, 10, 0, 10)
     petScroll.BackgroundTransparency = 1
