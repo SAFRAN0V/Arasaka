@@ -1,7 +1,7 @@
 -- inicio.lua — Aba "Início" do Arasaka Gratis
 -- Executado após Hub.lua (que cria a UI, Core, Utils, abas, etc.)
 
-    local introTop = Instance.new("Frame", tabInicio)
+    local introTop = Instance.new("Frame", UI.Tabs["In?cio"].container)
     introTop.Size = UDim2.new(1, -20, 0, 70)
     introTop.Position = UDim2.new(0, 10, 0, 8)
     introTop.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
@@ -42,7 +42,7 @@
     sessionBadge.TextSize = 11
     sessionBadge.TextWrapped = true
     Instance.new("UICorner", sessionBadge).CornerRadius = UDim.new(0, 3)
-    local statsGrid = Instance.new("Frame", tabInicio)
+    local statsGrid = Instance.new("Frame", UI.Tabs["In?cio"].container)
     statsGrid.Size = UDim2.new(1, -20, 0, 205)
     statsGrid.Position = UDim2.new(0, 10, 0, 88)
     statsGrid.BackgroundTransparency = 1
@@ -96,7 +96,7 @@
     local lblDura = CriarStatCard("Durabilidade", "🛡", 2)
     local lblAgil = CriarStatCard("Agilidade", "⚡", 3)
     local lblRebirths = CriarStatCard("Rebirths", "🔄️", 4)
-    local sessionPanel = Instance.new("Frame", tabInicio)
+    local sessionPanel = Instance.new("Frame", UI.Tabs["In?cio"].container)
     sessionPanel.Size = UDim2.new(1, -20, 0, 67)
     sessionPanel.Position = UDim2.new(0, 10, 0, 304)
     sessionPanel.BackgroundColor3 = Color3.fromRGB(8, 8, 8)
@@ -150,7 +150,7 @@
     initialStats.Rebirths = getRawStat("Rebirths", "Rebirth")
     Core:StartWorker("UI.DashboardStats", function(isAlive)
         while isAlive() do
-            if abas["Início"] and abas["Início"].container.Visible then
+            if UI.Tabs["Início"] and UI.Tabs["Início"].container.Visible then
                 pcall(function()
                     local curForca = getRawStat("Muscle", "Strength")
                     local curDura = getRawStat("Durability")
